@@ -14,6 +14,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
+if os.getenv("VERCEL"):  # serverless filesystem is read-only except /tmp
+    yf.set_tz_cache_location("/tmp/yf-cache")
+
 app = FastAPI(title="Orvane market data")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET"], allow_headers=["*"])
 

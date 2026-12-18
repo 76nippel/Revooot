@@ -1,0 +1,2 @@
+fastapi>=0.115
+yfinance>=0.2.54

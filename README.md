@@ -17,7 +17,15 @@ Dann im Browser `http://localhost:8000` öffnen.
 
 Entwicklung mit Hot Reload: `python backend/main.py` in einem Terminal, `cd frontend && npm run dev` in einem zweiten (Vite leitet `/api` an Port 8000 weiter). Tests der Kontologik: `cd frontend && npm test`.
 
-## Auf dem iPhone nutzen
+## Auf Vercel veröffentlichen (empfohlen fürs iPhone/iPad)
+
+1. Auf [vercel.com/new](https://vercel.com/new) mit GitHub anmelden und dieses Repository importieren.
+2. Alle Einstellungen so lassen, wie sie sind (`vercel.json` legt Build, Ausgabeordner und API fest), dann **Deploy**.
+3. Die angezeigte `https://…vercel.app`-Adresse in Safari öffnen und **Teilen → Zum Home-Bildschirm** wählen.
+
+Das Frontend wird statisch ausgeliefert. `/api/*` läuft als Python-Funktion (`api/index.py` → `backend/main.py`). Die Finanzdaten bleiben trotzdem nur verschlüsselt auf dem jeweiligen Gerät. iPhone und iPad haben also jeweils ihren eigenen Datenstand. Übertragen lässt er sich per Backup-Datei.
+
+## Auf dem iPhone nutzen (eigener Rechner)
 
 Die Verschlüsselung (WebCrypto) und Face ID (WebAuthn) funktionieren in Safari **nur über HTTPS** (oder `localhost`). Über eine einfache `http://192.168…`-Adresse zeigt die App deshalb einen Hinweis statt des Sperrbildschirms.
 
