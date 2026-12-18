@@ -18,6 +18,14 @@ if os.getenv("VERCEL"):  # serverless filesystem is read-only except /tmp
     yf.set_tz_cache_location("/tmp/yf-cache")
 
 app = FastAPI(title="Orvane market data")
+@app.middleware("http")
+async def no_store(request, call_next):
+    resp = await call_next(request)
+    if request.url.path.startswith("/api/"):
+        resp.headers["Cache-Control"] = "no-store"  # prices must never come from a CDN/browser cache
+    return resp
+
+
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET"], allow_headers=["*"])
 
 _cache: dict[str, tuple[float, object]] = {}
@@ -90,7 +98,7 @@ def quotes(symbols: str = Query(..., max_length=500)):
     for raw in symbols.split(",")[:40]:
         sym = clean_symbol(raw)
         try:
-            out.append(cached(f"q:{sym}", 30, lambda: fetch_quote(sym)))
+            out.append(cached(f"q:{sym}", 10, lambda: fetch_quote(sym)))
         except Exception as e:  # network / Yahoo errors stay per-symbol
             out.append({"symbol": sym, "error": f"Datenquelle nicht erreichbar ({type(e).__name__})"})
     return {"quotes": out, "fetchedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}

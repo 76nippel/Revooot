@@ -74,8 +74,10 @@ export function StoreProvider({ session, initial, onLock, children }: { session:
 
   useEffect(() => {
     refresh()
-    const id = setInterval(() => document.visibilityState === 'visible' && refresh(), 30_000)
-    return () => clearInterval(id)
+    const id = setInterval(() => document.visibilityState === 'visible' && refresh(), 15_000)
+    const onShow = () => document.visibilityState === 'visible' && refresh() // fresh prices when returning to the app
+    document.addEventListener('visibilitychange', onShow)
+    return () => { clearInterval(id); document.removeEventListener('visibilitychange', onShow) }
   }, [refresh])
 
   const fx = quotes[FX]?.price ?? null // USD per 1 EUR

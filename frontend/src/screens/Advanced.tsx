@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Button, ErrorNote, Field, Page, Sheet, Spinner } from '../components/ui'
 import { addTx, deleteTx, updateTx } from '../lib/actions'
 import { dateF, eur, money, parseNum, qtyF, signed, today } from '../lib/format'
+import { sampleTxs } from '../lib/sample'
 import { useStore } from '../lib/store'
 import type { Category, Holding, Overrides, Tx, WealthPoint } from '../lib/types'
 import { checkAdmin, hasAdmin, setAdmin, verifyRecovery } from '../lib/vault'
@@ -171,6 +172,7 @@ function Advanced({ onClose }: { onClose: () => void }) {
         </Group>
 
         <Group title="Zurücksetzen & Sicherheit">
+          <Row label="Beispiel-Transaktionen einfügen (Kontostand bleibt)" onClick={() => { update((s) => ({ ...s, txs: [...s.txs, ...sampleTxs()].sort((a, b) => b.date.localeCompare(a.date)) })); flash('Beispiel-Transaktionen eingefügt.') }} />
           <Row label="Nur festgelegte Werte entfernen" onClick={() => { update((s) => ({ ...s, overrides: {}, holdings: s.holdings.map((h) => ({ ...h, valueOverride: null })) })); setOv({}); flash('Automatische Berechnung aktiv.') }} />
           <Row label="Alle Finanzwerte zurücksetzen…" danger onClick={() => open({ kind: 'reset' }, { balance: '0' })} />
           <Row label="Admin-Passwort ändern" onClick={() => open({ kind: 'adminpw' })} />

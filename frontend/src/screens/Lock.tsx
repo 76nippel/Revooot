@@ -3,6 +3,7 @@ import { Logo } from '../components/Logo'
 import { IconFace } from '../components/Icons'
 import { Button, ErrorNote, Spinner } from '../components/ui'
 import { cryptoAvailable } from '../lib/crypto'
+import { sampleTxs } from '../lib/sample'
 import { initialState, type AppState } from '../lib/types'
 import {
   bioEnrolled, createVault, loadVault, readState, resetWithRecovery, unlockWithBio, unlockWithPassword, wipeVault, type Session,
@@ -53,7 +54,8 @@ export function Lock({ onUnlocked }: { onUnlocked: (s: Session, state: AppState)
   const setup = () => run(async () => {
     if (pw.length < 6) return fail('Mindestens 6 Zeichen.')
     if (pw !== pw2) return fail('Passwörter stimmen nicht überein.')
-    const st = initialState(name.trim())
+    const txs = sampleTxs()
+    const st = { ...initialState(name.trim()), txs, balance: Math.round(txs.reduce((a, t) => a + t.amount, 2500) * 100) / 100 }
     const { recovery, session } = await createVault(pw, st)
     setPending({ s: session, st, key: recovery }); setMode('recovery'); setBusy(false)
   })

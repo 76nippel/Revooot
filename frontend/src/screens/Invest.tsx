@@ -75,7 +75,7 @@ export function Invest({ go }: { go: (to: 'settings' | 'search' | { symbol: stri
                   <div className="text-right">
                     {!q ? <><Skeleton className="mb-1 h-4 w-20" /><Skeleton className="ml-auto h-3 w-12" /></>
                       : q.error ? <span className="text-[13px] text-white/40">Nicht verfügbar</span>
-                      : <><div className="text-[17px] tabular-nums">{w.symbol.startsWith('^') ? q.price?.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : money(q.price, q.currency)}</div>
+                      : <><div key={q.price ?? 0} className="anim-flash text-[17px] tabular-nums">{w.symbol.startsWith('^') ? q.price?.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : money(q.price, q.currency)}</div>
                         <div className="text-[14px]"><Change pct={q.changePct} /></div></>}
                   </div>
                 </button>

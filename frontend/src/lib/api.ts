@@ -16,7 +16,7 @@ export type SearchHit = { symbol: string; name: string; exchange?: string; type?
 
 // Same-origin API. Only ticker symbols are sent; never balances or personal data.
 async function get<T>(path: string): Promise<T> {
-  const r = await fetch(`/api${path}`)
+  const r = await fetch(`/api${path}`, { cache: 'no-store' })
   if (!r.ok) {
     let msg = `Fehler ${r.status}`
     try { msg = (await r.json()).detail ?? msg } catch { /* not json */ }

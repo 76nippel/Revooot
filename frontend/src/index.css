@@ -38,3 +38,5 @@
 .anim-rise { animation: rise .45s ease-out; }
 .anim-shake { animation: shake .4s ease-in-out; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+@keyframes flash { from { color: #8f8cff; } to { color: inherit; } }
+.anim-flash { animation: flash 1.2s ease-out; }
