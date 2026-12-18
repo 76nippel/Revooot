@@ -23,7 +23,7 @@ Entwicklung mit Hot Reload: `python backend/main.py` in einem Terminal, `cd fron
 2. Alle Einstellungen so lassen, wie sie sind (`vercel.json` legt Build, Ausgabeordner und API fest), dann **Deploy**.
 3. Die angezeigte `https://…vercel.app`-Adresse in Safari öffnen und **Teilen → Zum Home-Bildschirm** wählen.
 
-Das Frontend wird statisch ausgeliefert. `/api/*` läuft als Python-Funktion (`api/index.py` → `backend/main.py`). Die Finanzdaten bleiben trotzdem nur verschlüsselt auf dem jeweiligen Gerät. iPhone und iPad haben also jeweils ihren eigenen Datenstand. Übertragen lässt er sich per Backup-Datei.
+`vercel.json` definiert zwei Services: `frontend` (Vite, öffentlich unter `/`) und `backend` (FastAPI, öffentlich unter `/api/*`, bekommt den Pfad unverändert). Der Browser ruft `/api` auf derselben Domain auf; die Services rufen sich nicht gegenseitig auf. Die Finanzdaten bleiben trotzdem nur verschlüsselt auf dem jeweiligen Gerät. iPhone und iPad haben also jeweils ihren eigenen Datenstand. Übertragen lässt er sich per Backup-Datei.
 
 ## Auf dem iPhone nutzen (eigener Rechner)
 
