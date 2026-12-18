@@ -141,8 +141,9 @@ def search(q: str = Query(..., min_length=1, max_length=40)):
 
 
 # Serve the built frontend (npm run build) from the same origin.
-DIST = Path(__file__).resolve().parent.parent / "frontend" / "dist"
-if DIST.exists():
+_HERE = Path(__file__).resolve().parent
+DIST = next((d for d in (_HERE / "static", _HERE.parent / "frontend" / "dist") if (d / "index.html").exists()), None)
+if DIST:
     app.mount("/assets", StaticFiles(directory=DIST / "assets"), name="assets")
 
     @app.get("/{path:path}")
